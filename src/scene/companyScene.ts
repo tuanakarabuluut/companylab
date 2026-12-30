@@ -90,6 +90,7 @@ export class CompanyScene {
       this.rooms[worker].update({
         strain,
         staffCount: simulation.policy.staff[worker],
+        isFirstAway: worker === 'manager' && simulation.isManagerAway,
         isBusy: seats.map(({ active }) => active !== null),
         isMotionReduced: this.isMotionReduced,
         seconds,

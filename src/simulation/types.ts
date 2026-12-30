@@ -56,7 +56,7 @@ export interface Policy {
   staff: Readonly<Record<Worker, number>>;
 }
 
-export type Crisis = 'supplierFailure' | 'fakeInvoices' | 'demandSurge';
+export type Crisis = 'supplierFailure' | 'fakeInvoices' | 'demandSurge' | 'managerLeave';
 
 export interface LogEntry {
   time: Minutes;

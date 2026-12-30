@@ -69,6 +69,9 @@ export const en: Texts = {
     demandSurge: 'Demand triples',
     demandSurgeHint: 'Three times as many requests for five days.',
     demandSurgeActive: 'Demand is tripled right now.',
+    managerLeave: 'Manager goes on leave',
+    managerLeaveHint: 'For five days nobody approves, unless there is a second manager.',
+    managerLeaveActive: 'The manager is on leave right now.',
   },
   process: {
     title: 'How does work really flow?',
