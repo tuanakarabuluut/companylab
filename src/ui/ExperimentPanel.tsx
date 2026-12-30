@@ -12,6 +12,7 @@ const SITUATIONS: readonly (Crisis | 'none')[] = [
   'supplierFailure',
   'fakeInvoices',
   'demandSurge',
+  'managerLeave',
 ];
 
 interface Result {

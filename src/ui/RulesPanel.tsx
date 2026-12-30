@@ -8,7 +8,7 @@ const SWITCHES = ['threeWayMatch', 'budgetCheck', 'backupSupplier'] as const;
 export function RulesPanel({ runner }: { runner: CompanyRunner }) {
   const { texts, money } = useLanguage();
   const { rules, crises, staffing } = texts;
-  const { policy, hasMainSupplierFailed, isDemandSurging } = runner.simulation;
+  const { policy, hasMainSupplierFailed, isDemandSurging, isManagerAway } = runner.simulation;
 
   const crisisButtons: { crisis: Crisis; hint: string; isDisabled: boolean }[] = [
     {
@@ -21,6 +21,11 @@ export function RulesPanel({ runner }: { runner: CompanyRunner }) {
       crisis: 'demandSurge',
       hint: isDemandSurging ? crises.demandSurgeActive : crises.demandSurgeHint,
       isDisabled: isDemandSurging,
+    },
+    {
+      crisis: 'managerLeave',
+      hint: isManagerAway ? crises.managerLeaveActive : crises.managerLeaveHint,
+      isDisabled: isManagerAway,
     },
   ];
 
