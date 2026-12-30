@@ -35,6 +35,7 @@ import {
 type FutureEvent =
   | { kind: 'request' }
   | { kind: 'fakeInvoice' }
+  | { kind: 'managerReturn' }
   | { kind: 'taskDone'; worker: Worker; seat: Seat }
   | { kind: 'delivery' | 'invoice'; caseId: string; orderVersion: number };
 
@@ -64,6 +65,7 @@ export class Simulation {
   private requestCount = 0;
   private fakeCount = 0;
   private surgeEndsAt: Minutes = 0;
+  private managerReturnsAt: Minutes = 0;
   private mainSupplierFailedAt: Minutes | null = null;
   private contractMinutes: Minutes = 0;
   private addedStaffMinutes: Minutes = 0;
@@ -95,6 +97,10 @@ export class Simulation {
 
   get isDemandSurging(): boolean {
     return this.clock < this.surgeEndsAt;
+  }
+
+  get isManagerAway(): boolean {
+    return this.clock < this.managerReturnsAt;
   }
 
   /**
@@ -143,6 +149,10 @@ export class Simulation {
       case 'demandSurge':
         this.surgeEndsAt = this.clock + CRISIS.surge.days * DAY;
         break;
+      case 'managerLeave':
+        this.managerReturnsAt = this.clock + CRISIS.managerLeaveDays * DAY;
+        this.schedule.add(this.managerReturnsAt, { kind: 'managerReturn' });
+        break;
     }
   }
 
@@ -161,6 +171,9 @@ export class Simulation {
         break;
       case 'fakeInvoice':
         this.openFakeInvoice();
+        break;
+      case 'managerReturn':
+        this.startTasks('manager');
         break;
       case 'taskDone':
         this.finishTask(event.worker, event.seat);
@@ -268,8 +281,10 @@ export class Simulation {
   }
 
   private startTasks(worker: Worker): void {
-    const { seats } = this.desks[worker];
-    for (const seat of seats.slice(0, this.policy.staff[worker])) this.startNextTask(worker, seat);
+    // The first manager may be on leave. A second one, if there is one, keeps approving.
+    const firstSeat = worker === 'manager' && this.isManagerAway ? 1 : 0;
+    const present = this.desks[worker].seats.slice(firstSeat, this.policy.staff[worker]);
+    for (const seat of present) this.startNextTask(worker, seat);
   }
 
   private startNextTask(worker: Worker, seat: Seat): void {

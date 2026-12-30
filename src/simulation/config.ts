@@ -49,6 +49,7 @@ export const CRISIS = {
   backupDeliveryFactor: 1.2,
   fakeInvoices: { count: 6, spreadDays: 3, minAmount: 30_000, maxAmount: 90_000 },
   surge: { days: 5, factor: 3 },
+  managerLeaveDays: 5,
 } as const;
 
 /** Average handling time in minutes; the actual time varies by up to 40% either way. */
