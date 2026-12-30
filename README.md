@@ -5,12 +5,15 @@ A small 3D company where you change the purchasing rules, start a crisis and mea
 **[Open the live demo](https://tuanakarabuluut.github.io/companylab/)** or read the
 [Türkçe README](README.tr.md).
 
+![CompanyLab during a surge in demand](docs/companylab-en.png)
+
 Four employees handle purchase requests from approval to payment. Every open purchase is a sheet of
 paper, so a bottleneck is something you can see: a pile that grows on somebody's desk.
 
 - **Rules:** approval limit, budget check, three-way match, backup supplier
 - **Staff:** one to three people at each desk, with their pay in the process cost
-- **Crises:** the main supplier fails, fake invoices arrive, demand triples
+- **Crises:** the main supplier fails, fake invoices arrive, demand triples, the manager goes on
+  leave
 - **Process map:** discovered from the event log, with waiting times per step
 - **Decision log:** who decided what and why, with broken control rules marked
 - **Experiment:** your rules against the standard rules, over 40 paired simulations

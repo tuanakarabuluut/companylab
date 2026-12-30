@@ -5,12 +5,15 @@ Satın alma kurallarını değiştirdiğin, kriz çıkardığın ve sonucu ölç
 **[Canlı demoyu aç](https://tuanakarabuluut.github.io/companylab/)** ya da
 [English README](README.md) dosyasını oku.
 
+![CompanyLab, talep üçe katlandığında](docs/companylab-tr.png)
+
 Dört çalışan, satın alma taleplerini onaydan ödemeye kadar yürütür. Her açık dosya bir kâğıttır. Bu
 yüzden darboğaz gözle görülür: birinin masasında büyüyen kâğıt yığını.
 
 - **Kurallar:** onay sınırı, bütçe kontrolü, üçlü eşleştirme, yedek tedarikçi
 - **Çalışanlar:** her masada bir ile üç kişi, maaşları süreç maliyetine eklenir
-- **Krizler:** ana tedarikçi batar, sahte faturalar gelir, talep üçe katlanır
+- **Krizler:** ana tedarikçi batar, sahte faturalar gelir, talep üçe katlanır, yönetici izne
+  çıkar
 - **Süreç haritası:** olay kayıtlarından çıkarılır, adım adım bekleme süresini gösterir
 - **Karar kaydı:** kimin neye neden karar verdiği ve hangi kuralın çiğnendiği
 - **Deney:** senin kuralların ile standart kurallar, eşleştirilmiş 40 simülasyonda
