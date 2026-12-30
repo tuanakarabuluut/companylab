@@ -69,6 +69,9 @@ export const tr = {
     demandSurge: 'Talep üçe katlansın',
     demandSurgeHint: 'Beş gün boyunca üç kat talep açılır.',
     demandSurgeActive: 'Talep şu an üç kat.',
+    managerLeave: 'Yönetici izne çıksın',
+    managerLeaveHint: 'Beş gün yerine bakan olmazsa hiçbir onay verilmez.',
+    managerLeaveActive: 'Yönetici şu an izinde.',
   },
   process: {
     title: 'İşler gerçekte nasıl akıyor?',
