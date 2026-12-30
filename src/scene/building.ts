@@ -65,6 +65,7 @@ interface RoomState {
   /** 0 for an empty desk, 1 for a desk that cannot keep up. */
   strain: number;
   staffCount: number;
+  isFirstAway: boolean;
   isBusy: readonly boolean[];
   isMotionReduced: boolean;
   seconds: number;
@@ -113,12 +114,13 @@ export class Room {
     this.labelAnchor = new Vector3(x - HALF, y + ROOM.height + 0.12, ROOM.depth / 2);
   }
 
-  update({ strain, staffCount, isBusy, isMotionReduced, seconds }: RoomState): void {
+  update({ strain, staffCount, isFirstAway, isBusy, isMotionReduced, seconds }: RoomState): void {
     const target = this.calm.clone().lerp(this.strained, strain);
     this.wall.color.lerp(target, Math.min(1, seconds * 2));
     this.seats.forEach(({ person, object }, index) => {
       const isWorking = isBusy[index] === true;
-      object.visible = index < staffCount || isWorking;
+      const isPresent = index < staffCount && !(index === 0 && isFirstAway);
+      object.visible = isPresent || isWorking;
       person.update(isWorking && !isMotionReduced, seconds);
     });
   }
